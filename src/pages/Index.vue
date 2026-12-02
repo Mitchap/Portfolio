@@ -7,8 +7,16 @@ import HeroSection from '@/components/HeroSection.vue';
   <HeroSection />
 
   <!-- experience -->
-  <section id="experience" class="pt-40">
+  <section id="experience" class="pt-10 md:pt-20">
+          <!-- Section Divider Accent -->
+          <div
+            class="hidden md:flex flex-col justify-center text-center"
+          >
+            <i class="fa-solid fa-xmark text-[#ED1B24] text-sm md:text-base"></i>
+            <div class="h-8 md:h-12 w-0.5 bg-neutral-900 mx-auto mt-2 rounded"></div>
+          </div>
 
+    
     <!-- SECTION HEADER -->
     <div
       v-motion
@@ -16,6 +24,8 @@ import HeroSection from '@/components/HeroSection.vue';
       :visible-once="{ opacity: 1, x: 0, transition: { duration: 700, ease: 'easeOut' } }"
       class="flex flex-row items-center justify-center gap-2 md:gap-5 ms-40 md:ms-[50rem] mb-10 md:mb-20"
     >
+
+    
       <div class="w-1 h-5 md:w-4 md:h-10 bg-[#ED1B24] -skew-x-24"></div>
       <h1 class="text-2xl md:text-[3rem] font-bold font-archivo uppercase">Experience</h1>
     </div>

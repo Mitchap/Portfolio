@@ -2,7 +2,7 @@
   <div class="relative w-full h-full flex items-center justify-center select-none pointer-events-none">
     <svg
       viewBox="50 0 620 580"
-      class="w-full h-auto max-w-[850px] lg:max-w-[1105px] drop-shadow-sm will-change-transform"
+      class="w-full h-auto max-w-212.5 lg:max-w-276.25 drop-shadow-sm will-change-transform"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
@@ -894,7 +894,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
   // Assembly progress from 0 (exploded) to 1 (fully assembled)
@@ -911,6 +911,61 @@ const props = defineProps({
 
 // Clamp helper
 const clamp = (val, min = 0, max = 1) => Math.min(max, Math.max(min, val));
+
+// Continuous left-to-right traveling wave state (runs when assembled & motion allowed)
+const WAVE_INTERVAL = 2500; // ms between wave initiations
+const PULSE_DURATION = 620; // ms for one column to rise and lower
+const PROPAGATION_SPAN = 880; // ms for wave front to travel from col 0 to col 15
+const WAVE_AMPLITUDE = 20; // px upward lift
+
+const waveCycleTime = ref(0);
+let waveRaf = null;
+let waveOriginTime = null;
+
+const shouldRunWave = computed(() => !props.reducedMotion && props.progress >= 0.92);
+
+const stopWaveLoop = () => {
+  if (waveRaf !== null) {
+    cancelAnimationFrame(waveRaf);
+    waveRaf = null;
+  }
+  waveOriginTime = null;
+  waveCycleTime.value = 0;
+};
+
+const startWaveLoop = () => {
+  if (waveRaf !== null || !shouldRunWave.value) return;
+  waveOriginTime = performance.now();
+
+  const tick = (now) => {
+    if (!shouldRunWave.value) {
+      stopWaveLoop();
+      return;
+    }
+    waveCycleTime.value = (now - waveOriginTime) % WAVE_INTERVAL;
+    waveRaf = requestAnimationFrame(tick);
+  };
+
+  waveRaf = requestAnimationFrame(tick);
+};
+
+watch(shouldRunWave, (active) => {
+  if (active) {
+    startWaveLoop();
+  } else {
+    stopWaveLoop();
+  }
+});
+
+onMounted(() => {
+  if (shouldRunWave.value) {
+    startWaveLoop();
+  }
+});
+
+onUnmounted(() => {
+  stopWaveLoop();
+});
 
 // Base mechanical component translations (PCB, Plate, Switches assemble first)
 // Timeline across progress [0 -> 1]:
@@ -957,7 +1012,7 @@ const caseStyle = computed(() => {
   };
 });
 
-// KEYCAPS WAVE ASSEMBLY (Left to Right)
+// KEYCAPS WAVE ASSEMBLY (Left to Right) + CONTINUOUS TRAVELING WAVE
 // Wave window: starts after switches begin seating at 0.30 and finishes at 1.00
 // Each column i in [0..15] starts at tStart(i) and finishes over duration delta
 const columnStyles = computed(() => {
@@ -971,17 +1026,35 @@ const columnStyles = computed(() => {
   const waveRange = waveEnd - waveStart; // 0.70
   const delta = 0.28; // width of individual column drop window
 
+  // Smoothly blend in the continuous traveling wave only near/at full assembly
+  const waveWeight = clamp((P - 0.92) / 0.08);
+  const cycleTime = waveCycleTime.value;
+
   return Array.from({ length: 16 }, (_, i) => {
     const colNorm = i / 15; // 0 (left) to 1 (right)
     const tStart = waveStart + colNorm * (waveRange - delta);
     const localP = clamp((P - tStart) / delta);
-    
-    // Smooth mechanical ease-out
+
+    // Smooth mechanical ease-out for assembly
     const ease = localP * (2 - localP);
-    const dy = -165 * (1 - ease);
+    const assemblyDy = -165 * (1 - ease);
+
+    // Continuous traveling wave (only active when waveWeight > 0)
+    let waveDy = 0;
+    if (waveWeight > 0) {
+      const colWaveStart = colNorm * PROPAGATION_SPAN;
+      const localWaveTime = cycleTime - colWaveStart;
+      if (localWaveTime >= 0 && localWaveTime <= PULSE_DURATION) {
+        const u = localWaveTime / PULSE_DURATION;
+        const lift = Math.pow(Math.sin(Math.PI * u), 2);
+        waveDy = -WAVE_AMPLITUDE * lift * waveWeight;
+      }
+    }
+
+    const totalDy = assemblyDy + waveDy;
 
     return {
-      transform: `translate3d(0, ${dy.toFixed(2)}px, 0)`,
+      transform: `translate3d(0, ${totalDy.toFixed(2)}px, 0)`,
       willChange: 'transform'
     };
   });

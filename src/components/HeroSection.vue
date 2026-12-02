@@ -30,7 +30,7 @@
         class="w-full max-w-7xl mt-14 md:mt-auto mx-auto px-6 sm:px-8 md:px-12 absolute inset-0 flex items-center pt-20 md:pt-24 pb-8 transition-opacity duration-150 ease-out z-10"
         :style="heroLayerStyle"
       >
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-4 items-center">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 items-center">
 
           <!-- LEFT COLUMN: Primary Introduction Content -->
           <div class="lg:col-span-7 xl:col-span-8 flex flex-col justify-center z-20">
@@ -98,7 +98,7 @@
               w-full
               flex items-center justify-center lg:justify-start
               pointer-events-none
-              -mt-12 lg:mt-0
+              -mt-12 lg:mt-0 md:-ms-30
               z-10 md:mt-auto
             "
           >
@@ -133,24 +133,19 @@
       <!-- ======================================================== -->
       <div
         id="about-content"
-        class="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 absolute inset-0 flex items-center justify-center pt-20 md:pt-24 pb-8 transition-opacity duration-200 ease-out z-20"
+        class="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 absolute inset-0 flex items-center justify-center pt-50 md:pt-30 pb-8 transition-opacity duration-200 ease-out z-20"
         :style="aboutLayerStyle"
       >
         <div class="w-full flex flex-col items-center justify-center">
 
-          <!-- Section Divider Accent -->
-          <div
-            class="flex flex-col justify-center text-center mb-6 md:mb-8 transition-transform duration-500 ease-out"
-            :style="aboutInnerTransform(0)"
-          >
-            <i class="fa-solid fa-xmark text-[#ED1B24] text-sm md:text-base"></i>
-            <div class="h-8 md:h-12 w-0.5 bg-neutral-900 mx-auto mt-2 rounded"></div>
-          </div>
+
 
           <!-- About Me Content Block -->
-          <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+          <div class="flex flex-col md:flex-row items-top justify-center gap-8 md:gap-12 mb-20">
+
+            
             <div
-              class="flex flex-col font-archivo z-12 md:-me-30 transition-transform duration-500 ease-out"
+              class="flex flex-col font-archivo z-12 md:-me-45 transition-transform duration-500 ease-out"
               :style="aboutInnerTransform(1)"
             >
               <h2 class="text-2xl md:text-[3.8rem] text-neutral-800 font-medium leading-none">ABOUT ME:</h2>
@@ -177,10 +172,10 @@
 
             <!-- Portrait Photo with Accent -->
             <div
-              class="flex flex-row items-center mt-6 md:mt-auto transition-transform duration-500 ease-out"
+              class="flex flex-row items-center justify-center mt-6 me-10  md:me-auto md:mt-auto transition-transform duration-500 ease-out"
               :style="aboutInnerTransform(2)"
             >
-              <div class="h-36 w-16 md:h-64 md:w-32 bg-[#ED1B24] rounded-tl-full rounded-bl-full"></div>
+              <div class="h-36 w-20 md:h-64 md:w-32 bg-[#ED1B24] rounded-tl-full rounded-bl-full"></div>
               <img
                 src="/images/Mitch-B&W.jpg"
                 class="w-36 md:w-80 -ms-8 md:-ms-10 z-10 shadow-md"
