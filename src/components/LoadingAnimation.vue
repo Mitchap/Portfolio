@@ -7,15 +7,27 @@
     </div>
 </template>
 
-<script>
+<script setup>
+import { onMounted } from 'vue';
 
-//  loading process
-window.addEventListener("load", () => {
+onMounted(() => {
+  const hide = () => {
     const loader = document.querySelector(".preloader");
+    if (loader) {
+      loader.classList.add("preloader--hidden");
+      // Notify components that loading animation has completed hiding
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('preloader-finished'));
+      }, 700);
+    }
+  };
 
-    loader.classList.add("preloader--hidden");
-
-
+  if (document.readyState === "complete") {
+    setTimeout(hide, 300);
+  } else {
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 1500); // Fallback safeguard
+  }
 });
 </script>
 
