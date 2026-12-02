@@ -412,6 +412,8 @@ import HeroSection from '@/components/HeroSection.vue';
   );
   background-size: 300% 300%;
   animation: accent-border-flow 6s linear infinite;
+  mask: linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);;
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
