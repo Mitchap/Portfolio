@@ -22,12 +22,16 @@ import HeroSection from '@/components/HeroSection.vue';
       v-motion
       :initial="{ opacity: 0, x: -40 }"
       :visible-once="{ opacity: 1, x: 0, transition: { duration: 700, ease: 'easeOut' } }"
-      class="flex flex-row items-center justify-center gap-2 md:gap-5 ms-40 md:ms-[50rem] mb-10 md:mb-20"
+      class="flex flex-col items-center justify-center ms-40 md:ms-[50rem] mb-10 md:mb-20"
     >
+      <h1 class="text-2xl md:text-[3rem] font-bold font-archivo uppercase">EXPERIENCE</h1>
+      <div class="h-0.5 md:h-1 w-32 md:w-80 bg-[#ED1B24]"></div>
+      <div class="flex flex-row gap-5">
+        <p>+</p>
+        <p>+</p>
+        <p>+</p>
+      </div>
 
-    
-      <div class="w-1 h-5 md:w-4 md:h-10 bg-[#ED1B24] -skew-x-24"></div>
-      <h1 class="text-2xl md:text-[3rem] font-bold font-archivo uppercase">Experience</h1>
     </div>
 
     <!-- ========================= -->
@@ -332,20 +336,17 @@ import HeroSection from '@/components/HeroSection.vue';
   </section>
 
   <!-- contact me -->
-  <section id="contact" class="py-16 md:py-40">
+  <section id="contact" class="py-16 mt-20">
     <div
       v-motion
       :initial="{ opacity: 0, y: -30 }"
       :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, ease: 'easeOut' } }"
-      class="flex flex-col items-center justify-center me-40 md:me-[50rem] mb-20 md:mb-40"
+      class="flex flex-row items-center justify-center me-40 md:me-[50rem] mb-20 md:mb-40 gap-2 md:gap-5"
     >
-      <h1 class="text-2xl md:text-[3rem] font-bold font-archivo uppercase">contact me</h1>
-      <div class="h-0.5 md:h-1 w-32 md:w-80 bg-[#ED1B24]"></div>
-      <div class="flex flex-row gap-5">
-        <p>+</p>
-        <p>+</p>
-        <p>+</p>
-      </div>
+      <div class="w-1 h-5 md:w-4 md:h-10 bg-[#ED1B24] -skew-x-24"></div>
+      <h1 class="text-2xl md:text-[3rem] text-neutral-800 font-bold font-archivo uppercase">CONTACT ME</h1>
+
+
     </div>
 
     <div

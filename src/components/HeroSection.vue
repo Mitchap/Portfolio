@@ -122,7 +122,7 @@
 
         <!-- Architectural bottom coordinate rule -->
         <div class="absolute bottom-6 left-0 right-0 max-w-7xl mx-auto px-6 md:px-12 pe-52 md:pe-56 hidden md:flex justify-between items-center text-[10px] font-archivo font-mono tracking-[0.2em] text-neutral-400 uppercase pointer-events-none">
-          <span>FIG. 01 — 65% MECHANICAL ASSEMBLY [CRIMSON ESC]</span>
+          <span>FIG. 01 — MECHANICAL KEYBOARD</span>
           <span>LAT: 10.8406° N / LON: 123.4984° E</span>
           <span>FORM FOLLOWS FUNCTION</span>
         </div>
@@ -136,7 +136,7 @@
         class="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-12 absolute inset-0 flex items-center justify-center pt-50 md:pt-30 pb-8 transition-opacity duration-200 ease-out z-20"
         :style="aboutLayerStyle"
       >
-        <div class="w-full flex flex-col items-center justify-center">
+        <div class="w-full flex flex-col items-center justify-center mt-20">
 
 
 
@@ -303,10 +303,10 @@ const statusMessage = computed(() => {
     return '• Reversing assembly metaphor [scroll progress]';
   }
   if (isAutoAssembling.value || (p > 0.05 && p < 0.98)) {
-    return '• Assembling keycap wave [left to right]...';
+    return '• Assembling keyboard ...';
   }
   if (p >= 0.98) {
-    return '• Assembly complete • Scroll down to reverse';
+    return '• Assembly complete • Scroll down to proceed';
   }
   return '• Architectural study [exploded state]';
 });
